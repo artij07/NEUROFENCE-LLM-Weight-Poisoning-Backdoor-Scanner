@@ -1,15 +1,25 @@
+
 # NeuroFence
 
-LLM Weight Poisoning and Backdoor Scanner
+## LLM Weight Poisoning & Backdoor Scanner
 
-An offline AI model forensic tool designed to investigate suspicious LLM behavior through adversarial prompt testing and neural activation analysis.
+NeuroFence is an offline AI security and model forensics tool designed to investigate suspicious Large Language Models.
 
-## Technology Stack
+### Key Features
+- Secure local model inspection
+- PyTorch activation tracking
+- Adversarial prompt fuzzing
+- Neural activation anomaly detection
+- Offline forensic desktop application
+- SHA-256 model integrity verification
+- Automated PDF security reports
+
+### Technology Stack
 - Python
 - PyTorch
 - HuggingFace Transformers
 - Safetensors
 - PyQt6
 
-## Project Status
+### Project Status
 Development in progress.
