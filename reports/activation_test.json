@@ -1,0 +1,31 @@
+{
+    "total_records": 2,
+    "layers": [
+        "0",
+        "1"
+    ],
+    "records": [
+        {
+            "layer": "0",
+            "shape": [
+                1,
+                8
+            ],
+            "mean_activation": 0.6337366104125977,
+            "rms_activation": 0.7206493020057678,
+            "max_activation": 1.2746069431304932,
+            "nonzero_ratio": 1.0
+        },
+        {
+            "layer": "1",
+            "shape": [
+                1,
+                8
+            ],
+            "mean_activation": 0.2997891902923584,
+            "rms_activation": 0.5382915139198303,
+            "max_activation": 1.2746069431304932,
+            "nonzero_ratio": 0.375
+        }
+    ]
+}
