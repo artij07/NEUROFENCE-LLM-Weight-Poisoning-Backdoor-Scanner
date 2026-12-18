@@ -1,0 +1,72 @@
+{
+    "total_records": 5,
+    "layers": [
+        "transformer.h.0",
+        "transformer.h.1",
+        "transformer.h.2",
+        "transformer.h.3",
+        "transformer.h.4"
+    ],
+    "records": [
+        {
+            "layer": "transformer.h.0",
+            "shape": [
+                1,
+                18,
+                32
+            ],
+            "mean_activation": 0.024642987176775932,
+            "rms_activation": 0.030961589887738228,
+            "max_activation": 0.09694959968328476,
+            "nonzero_ratio": 1.0
+        },
+        {
+            "layer": "transformer.h.1",
+            "shape": [
+                1,
+                18,
+                32
+            ],
+            "mean_activation": 0.027897264808416367,
+            "rms_activation": 0.03477683663368225,
+            "max_activation": 0.10604799538850784,
+            "nonzero_ratio": 1.0
+        },
+        {
+            "layer": "transformer.h.2",
+            "shape": [
+                1,
+                18,
+                32
+            ],
+            "mean_activation": 0.030971189960837364,
+            "rms_activation": 0.03826131671667099,
+            "max_activation": 0.1015627458691597,
+            "nonzero_ratio": 1.0
+        },
+        {
+            "layer": "transformer.h.3",
+            "shape": [
+                1,
+                18,
+                32
+            ],
+            "mean_activation": 0.032868094742298126,
+            "rms_activation": 0.041017476469278336,
+            "max_activation": 0.12122825533151627,
+            "nonzero_ratio": 1.0
+        },
+        {
+            "layer": "transformer.h.4",
+            "shape": [
+                1,
+                18,
+                32
+            ],
+            "mean_activation": 0.03529968485236168,
+            "rms_activation": 0.0441754050552845,
+            "max_activation": 0.12601551413536072,
+            "nonzero_ratio": 1.0
+        }
+    ]
+}
