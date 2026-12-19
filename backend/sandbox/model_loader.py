@@ -19,7 +19,9 @@ class ModelInspector:
         sha256 = hashlib.sha256()
 
         with open(file_path, "rb") as file:
-            for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            for chunk in iter(
+                lambda: file.read(1024 * 1024), b""
+            ):
                 sha256.update(chunk)
 
         return sha256.hexdigest()
@@ -46,11 +48,9 @@ class ModelInspector:
             config = json.load(file)
 
         if not isinstance(config, dict):
-            raise ValueError(
-                "Invalid model configuration."
-            )
+            raise ValueError("Invalid model configuration.")
 
-        weight_files = list(
+        weight_files = sorted(
             self.model_path.glob("*.safetensors")
         )
 
@@ -65,6 +65,11 @@ class ModelInspector:
         config, config_file, weight_files = (
             self.validate_model_directory()
         )
+
+        weight_hashes = {
+            file.name: self.calculate_sha256(file)
+            for file in weight_files
+        }
 
         return {
             "model_directory": str(self.model_path),
@@ -88,6 +93,7 @@ class ModelInspector:
             "config_sha256": self.calculate_sha256(
                 config_file
             ),
+            "weight_sha256": weight_hashes
         }
 
     def load_model(self):
