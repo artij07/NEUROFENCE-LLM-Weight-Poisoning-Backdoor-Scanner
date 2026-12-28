@@ -8,7 +8,7 @@ from transformers import AutoConfig, AutoModelForCausalLM
 
 
 class ModelInspector:
-    """Inspect and securely load a local LLM."""
+    """Securely inspect and load local LLM models."""
 
     def __init__(self, model_path):
         self.model_path = Path(model_path).resolve()
@@ -28,24 +28,21 @@ class ModelInspector:
 
     def validate_model_directory(self):
         if not self.model_path.exists():
-            raise FileNotFoundError(
-                "Model directory does not exist."
-            )
+            raise FileNotFoundError("Model directory not found.")
 
         if not self.model_path.is_dir():
-            raise ValueError(
-                "Model path must be a directory."
-            )
+            raise ValueError("Model path must be a directory.")
 
         config_file = self.model_path / "config.json"
 
         if not config_file.is_file():
-            raise FileNotFoundError(
-                "config.json not found."
-            )
+            raise FileNotFoundError("config.json not found.")
 
-        with config_file.open("r", encoding="utf-8") as file:
-            config = json.load(file)
+        try:
+            with config_file.open("r", encoding="utf-8") as file:
+                config = json.load(file)
+        except json.JSONDecodeError as error:
+            raise ValueError("Invalid config.json file.") from error
 
         if not isinstance(config, dict):
             raise ValueError("Invalid model configuration.")
@@ -56,7 +53,7 @@ class ModelInspector:
 
         if not weight_files:
             raise FileNotFoundError(
-                "No .safetensors weight files found."
+                "No Safetensors weight files found."
             )
 
         return config, config_file, weight_files
@@ -66,42 +63,26 @@ class ModelInspector:
             self.validate_model_directory()
         )
 
-        weight_hashes = {
-            file.name: self.calculate_sha256(file)
-            for file in weight_files
-        }
-
         return {
             "model_directory": str(self.model_path),
-            "model_type": config.get(
-                "model_type", "Unknown"
-            ),
-            "architecture": config.get(
-                "architectures", []
-            ),
+            "model_type": config.get("model_type", "Unknown"),
+            "architecture": config.get("architectures", []),
             "hidden_size": config.get(
-                "hidden_size",
-                config.get("n_embd", "Unknown")
+                "hidden_size", config.get("n_embd", "Unknown")
             ),
             "number_of_layers": config.get(
-                "num_hidden_layers",
-                config.get("n_layer", "Unknown")
+                "num_hidden_layers", config.get("n_layer", "Unknown")
             ),
-            "weight_files": [
-                file.name for file in weight_files
-            ],
-            "config_sha256": self.calculate_sha256(
-                config_file
-            ),
-            "weight_sha256": weight_hashes
+            "weight_files": [file.name for file in weight_files],
+            "config_sha256": self.calculate_sha256(config_file),
+            "weight_sha256": {
+                file.name: self.calculate_sha256(file)
+                for file in weight_files
+            }
         }
 
     def load_model(self):
-        """Load a local Safetensors model on CPU."""
-
-        config_data, _, _ = (
-            self.validate_model_directory()
-        )
+        config_data, _, _ = self.validate_model_directory()
 
         self.config = AutoConfig.from_pretrained(
             str(self.model_path),
@@ -122,24 +103,18 @@ class ModelInspector:
         self.model.to("cpu")
         self.model.eval()
 
-        parameter_count = sum(
-            parameter.numel()
-            for parameter in self.model.parameters()
-        )
-
         return {
             "status": "LOADED",
-            "model_type": config_data.get(
-                "model_type", "Unknown"
-            ),
-            "device": str(
-                next(self.model.parameters()).device
-            ),
+            "model_type": config_data.get("model_type", "Unknown"),
+            "device": str(next(self.model.parameters()).device),
             "training_mode": self.model.training,
-            "parameter_count": parameter_count
+            "parameter_count": sum(
+                parameter.numel()
+                for parameter in self.model.parameters()
+            )
         }
 
 
 if __name__ == "__main__":
-    print("NeuroFence Secure Model Loader")
+    print("NeuroFence Secure Model Inspector")
     print("Module imported successfully.")
