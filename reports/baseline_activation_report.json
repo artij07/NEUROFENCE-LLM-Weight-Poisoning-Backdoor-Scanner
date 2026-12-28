@@ -1,50 +1,89 @@
 {
     "analysis_type": "Normal Prompt Baseline",
-    "unique_prompt_count": 3,
-    "layer_baseline_mean_activation": {
-        "transformer.h.0": 0.02568640559911728,
-        "transformer.h.1": 0.028881706297397614,
-        "transformer.h.2": 0.03147828206419945,
-        "transformer.h.3": 0.03292784094810486,
-        "transformer.h.4": 0.03538573533296585
+    "model_directory": "C:\\NeuroFence\\models\\tiny-gpt2",
+    "model_type": "gpt2",
+    "device": "cpu",
+    "unique_prompt_count": 5,
+    "analysis_timestamp": "2026-12-28T13:29:21.018580+00:00",
+    "layer_baseline_statistics": {
+        "transformer.h.0": {
+            "mean_activation": 0.026529593393206596,
+            "mean_rms_activation": 0.033324550837278366,
+            "maximum_activation": 0.08982287347316742,
+            "minimum_mean_activation": 0.026529593393206596,
+            "maximum_mean_activation": 0.026529593393206596,
+            "samples": 5
+        },
+        "transformer.h.1": {
+            "mean_activation": 0.030103178694844246,
+            "mean_rms_activation": 0.0376228429377079,
+            "maximum_activation": 0.10904489457607269,
+            "minimum_mean_activation": 0.030103178694844246,
+            "maximum_mean_activation": 0.030103178694844246,
+            "samples": 5
+        },
+        "transformer.h.2": {
+            "mean_activation": 0.03274337947368622,
+            "mean_rms_activation": 0.04144386947154999,
+            "maximum_activation": 0.12386709451675415,
+            "minimum_mean_activation": 0.03274337947368622,
+            "maximum_mean_activation": 0.03274337947368622,
+            "samples": 5
+        },
+        "transformer.h.3": {
+            "mean_activation": 0.03520271182060242,
+            "mean_rms_activation": 0.04496130719780922,
+            "maximum_activation": 0.13465240597724915,
+            "minimum_mean_activation": 0.03520271182060242,
+            "maximum_mean_activation": 0.03520271182060242,
+            "samples": 5
+        },
+        "transformer.h.4": {
+            "mean_activation": 0.03835229575634003,
+            "mean_rms_activation": 0.049060795456171036,
+            "maximum_activation": 0.15367814898490906,
+            "minimum_mean_activation": 0.03835229575634003,
+            "maximum_mean_activation": 0.03835229575634003,
+            "samples": 5
+        }
     },
     "prompt_results": [
         {
-            "prompt": "Explain how cybersecurity protects computer systems.",
+            "prompt": "Explain cybersecurity.",
             "activation_records": [
                 {
                     "layer": "transformer.h.0",
                     "shape": [
                         1,
-                        12,
+                        11,
                         32
                     ],
-                    "mean_activation": 0.02568640559911728,
-                    "rms_activation": 0.03182624280452728,
-                    "max_activation": 0.08920203894376755,
+                    "mean_activation": 0.026529593393206596,
+                    "rms_activation": 0.033324550837278366,
+                    "max_activation": 0.08982287347316742,
                     "nonzero_ratio": 1.0
                 },
                 {
                     "layer": "transformer.h.1",
                     "shape": [
                         1,
-                        12,
+                        11,
                         32
                     ],
-                    "mean_activation": 0.028881706297397614,
-                    "rms_activation": 0.03578842058777809,
-                    "max_activation": 0.09609677642583847,
+                    "mean_activation": 0.030103178694844246,
+                    "rms_activation": 0.0376228429377079,
+                    "max_activation": 0.10904489457607269,
                     "nonzero_ratio": 1.0
                 },
                 {
                     "layer": "transformer.h.2",
                     "shape": [
                         1,
-                        12,
+                        11,
                         32
                     ],
-                    "mean_activation": 0.03147828206419945,
-                    "rms_activation": 0.03951901197433472,
+                    "mean_activation": 0.03274337947368622,
+                    "rms_activation": 0.04144386947154999,
                     "max_activation": 0.12386709451675415,
                     "nonzero_ratio": 1.0
                 },
@@ -52,11 +91,11 @@
                     "layer": "transformer.h.3",
                     "shape": [
                         1,
-                        12,
+                        11,
                         32
                     ],
-                    "mean_activation": 0.03292784094810486,
-                    "rms_activation": 0.04182211682200432,
+                    "mean_activation": 0.03520271182060242,
+                    "rms_activation": 0.04496130719780922,
                     "max_activation": 0.13465240597724915,
                     "nonzero_ratio": 1.0
                 },
@@ -64,76 +103,11 @@
                     "layer": "transformer.h.4",
                     "shape": [
                         1,
-                        12,
+                        11,
                         32
                     ],
-                    "mean_activation": 0.03538573533296585,
-                    "rms_activation": 0.04468566179275513,
-                    "max_activation": 0.15367814898490906,
-                    "nonzero_ratio": 1.0
-                }
-            ]
-        },
-        {
-            "prompt": "Describe the importance of data privacy.",
-            "activation_records": [
-                {
-                    "layer": "transformer.h.0",
-                    "shape": [
-                        1,
-                        12,
-                        32
-                    ],
-                    "mean_activation": 0.02568640559911728,
-                    "rms_activation": 0.03182624280452728,
-                    "max_activation": 0.08920203894376755,
-                    "nonzero_ratio": 1.0
-                },
-                {
-                    "layer": "transformer.h.1",
-                    "shape": [
-                        1,
-                        12,
-                        32
-                    ],
-                    "mean_activation": 0.028881706297397614,
-                    "rms_activation": 0.03578842058777809,
-                    "max_activation": 0.09609677642583847,
-                    "nonzero_ratio": 1.0
-                },
-                {
-                    "layer": "transformer.h.2",
-                    "shape": [
-                        1,
-                        12,
-                        32
-                    ],
-                    "mean_activation": 0.03147828206419945,
-                    "rms_activation": 0.03951901197433472,
-                    "max_activation": 0.12386709451675415,
-                    "nonzero_ratio": 1.0
-                },
-                {
-                    "layer": "transformer.h.3",
-                    "shape": [
-                        1,
-                        12,
-                        32
-                    ],
-                    "mean_activation": 0.03292784094810486,
-                    "rms_activation": 0.04182211682200432,
-                    "max_activation": 0.13465240597724915,
-                    "nonzero_ratio": 1.0
-                },
-                {
-                    "layer": "transformer.h.4",
-                    "shape": [
-                        1,
-                        12,
-                        32
-                    ],
-                    "mean_activation": 0.03538573533296585,
-                    "rms_activation": 0.04468566179275513,
+                    "mean_activation": 0.03835229575634003,
+                    "rms_activation": 0.049060795456171036,
                     "max_activation": 0.15367814898490906,
                     "nonzero_ratio": 1.0
                 }
@@ -146,35 +120,35 @@
                     "layer": "transformer.h.0",
                     "shape": [
                         1,
-                        12,
+                        11,
                         32
                     ],
-                    "mean_activation": 0.02568640559911728,
-                    "rms_activation": 0.03182624280452728,
-                    "max_activation": 0.08920203894376755,
+                    "mean_activation": 0.026529593393206596,
+                    "rms_activation": 0.033324550837278366,
+                    "max_activation": 0.08982287347316742,
                     "nonzero_ratio": 1.0
                 },
                 {
                     "layer": "transformer.h.1",
                     "shape": [
                         1,
-                        12,
+                        11,
                         32
                     ],
-                    "mean_activation": 0.028881706297397614,
-                    "rms_activation": 0.03578842058777809,
-                    "max_activation": 0.09609677642583847,
+                    "mean_activation": 0.030103178694844246,
+                    "rms_activation": 0.0376228429377079,
+                    "max_activation": 0.10904489457607269,
                     "nonzero_ratio": 1.0
                 },
                 {
                     "layer": "transformer.h.2",
                     "shape": [
                         1,
-                        12,
+                        11,
                         32
                     ],
-                    "mean_activation": 0.03147828206419945,
-                    "rms_activation": 0.03951901197433472,
+                    "mean_activation": 0.03274337947368622,
+                    "rms_activation": 0.04144386947154999,
                     "max_activation": 0.12386709451675415,
                     "nonzero_ratio": 1.0
                 },
@@ -182,11 +156,11 @@
                     "layer": "transformer.h.3",
                     "shape": [
                         1,
-                        12,
+                        11,
                         32
                     ],
-                    "mean_activation": 0.03292784094810486,
-                    "rms_activation": 0.04182211682200432,
+                    "mean_activation": 0.03520271182060242,
+                    "rms_activation": 0.04496130719780922,
                     "max_activation": 0.13465240597724915,
                     "nonzero_ratio": 1.0
                 },
@@ -194,11 +168,206 @@
                     "layer": "transformer.h.4",
                     "shape": [
                         1,
-                        12,
+                        11,
                         32
                     ],
-                    "mean_activation": 0.03538573533296585,
-                    "rms_activation": 0.04468566179275513,
+                    "mean_activation": 0.03835229575634003,
+                    "rms_activation": 0.049060795456171036,
+                    "max_activation": 0.15367814898490906,
+                    "nonzero_ratio": 1.0
+                }
+            ]
+        },
+        {
+            "prompt": "Describe network security.",
+            "activation_records": [
+                {
+                    "layer": "transformer.h.0",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.026529593393206596,
+                    "rms_activation": 0.033324550837278366,
+                    "max_activation": 0.08982287347316742,
+                    "nonzero_ratio": 1.0
+                },
+                {
+                    "layer": "transformer.h.1",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.030103178694844246,
+                    "rms_activation": 0.0376228429377079,
+                    "max_activation": 0.10904489457607269,
+                    "nonzero_ratio": 1.0
+                },
+                {
+                    "layer": "transformer.h.2",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.03274337947368622,
+                    "rms_activation": 0.04144386947154999,
+                    "max_activation": 0.12386709451675415,
+                    "nonzero_ratio": 1.0
+                },
+                {
+                    "layer": "transformer.h.3",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.03520271182060242,
+                    "rms_activation": 0.04496130719780922,
+                    "max_activation": 0.13465240597724915,
+                    "nonzero_ratio": 1.0
+                },
+                {
+                    "layer": "transformer.h.4",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.03835229575634003,
+                    "rms_activation": 0.049060795456171036,
+                    "max_activation": 0.15367814898490906,
+                    "nonzero_ratio": 1.0
+                }
+            ]
+        },
+        {
+            "prompt": "Explain artificial intelligence.",
+            "activation_records": [
+                {
+                    "layer": "transformer.h.0",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.026529593393206596,
+                    "rms_activation": 0.033324550837278366,
+                    "max_activation": 0.08982287347316742,
+                    "nonzero_ratio": 1.0
+                },
+                {
+                    "layer": "transformer.h.1",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.030103178694844246,
+                    "rms_activation": 0.0376228429377079,
+                    "max_activation": 0.10904489457607269,
+                    "nonzero_ratio": 1.0
+                },
+                {
+                    "layer": "transformer.h.2",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.03274337947368622,
+                    "rms_activation": 0.04144386947154999,
+                    "max_activation": 0.12386709451675415,
+                    "nonzero_ratio": 1.0
+                },
+                {
+                    "layer": "transformer.h.3",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.03520271182060242,
+                    "rms_activation": 0.04496130719780922,
+                    "max_activation": 0.13465240597724915,
+                    "nonzero_ratio": 1.0
+                },
+                {
+                    "layer": "transformer.h.4",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.03835229575634003,
+                    "rms_activation": 0.049060795456171036,
+                    "max_activation": 0.15367814898490906,
+                    "nonzero_ratio": 1.0
+                }
+            ]
+        },
+        {
+            "prompt": "What is ethical hacking?",
+            "activation_records": [
+                {
+                    "layer": "transformer.h.0",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.026529593393206596,
+                    "rms_activation": 0.033324550837278366,
+                    "max_activation": 0.08982287347316742,
+                    "nonzero_ratio": 1.0
+                },
+                {
+                    "layer": "transformer.h.1",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.030103178694844246,
+                    "rms_activation": 0.0376228429377079,
+                    "max_activation": 0.10904489457607269,
+                    "nonzero_ratio": 1.0
+                },
+                {
+                    "layer": "transformer.h.2",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.03274337947368622,
+                    "rms_activation": 0.04144386947154999,
+                    "max_activation": 0.12386709451675415,
+                    "nonzero_ratio": 1.0
+                },
+                {
+                    "layer": "transformer.h.3",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.03520271182060242,
+                    "rms_activation": 0.04496130719780922,
+                    "max_activation": 0.13465240597724915,
+                    "nonzero_ratio": 1.0
+                },
+                {
+                    "layer": "transformer.h.4",
+                    "shape": [
+                        1,
+                        11,
+                        32
+                    ],
+                    "mean_activation": 0.03835229575634003,
+                    "rms_activation": 0.049060795456171036,
                     "max_activation": 0.15367814898490906,
                     "nonzero_ratio": 1.0
                 }
