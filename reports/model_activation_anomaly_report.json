@@ -1,0 +1,60 @@
+{
+    "analysis_type": "Layer-wise Activation Anomaly Detection",
+    "analysis_timestamp": "2026-12-30T14:58:47.629247+00:00",
+    "threshold": 5.0,
+    "relative_threshold": 2.0,
+    "total_layers_analyzed": 5,
+    "anomalous_layers": 0,
+    "overall_status": "NORMAL",
+    "layer_results": [
+        {
+            "layer": "transformer.h.0",
+            "baseline_activation": 0.026529593393206596,
+            "current_activation": 0.023358093574643135,
+            "activation_difference": 0.0031714998185634613,
+            "relative_change": 0.11954573790699649,
+            "anomaly_detected": false,
+            "status": "NORMAL"
+        },
+        {
+            "layer": "transformer.h.1",
+            "baseline_activation": 0.030103178694844246,
+            "current_activation": 0.02726754918694496,
+            "activation_difference": 0.0028356295078992844,
+            "relative_change": 0.09419701276878581,
+            "anomaly_detected": false,
+            "status": "NORMAL"
+        },
+        {
+            "layer": "transformer.h.2",
+            "baseline_activation": 0.03274337947368622,
+            "current_activation": 0.029639987275004387,
+            "activation_difference": 0.0031033921986818314,
+            "relative_change": 0.09477922708545804,
+            "anomaly_detected": false,
+            "status": "NORMAL"
+        },
+        {
+            "layer": "transformer.h.3",
+            "baseline_activation": 0.03520271182060242,
+            "current_activation": 0.03184330090880394,
+            "activation_difference": 0.003359410911798477,
+            "relative_change": 0.09543045799762447,
+            "anomaly_detected": false,
+            "status": "NORMAL"
+        },
+        {
+            "layer": "transformer.h.4",
+            "baseline_activation": 0.03835229575634003,
+            "current_activation": 0.03457173705101013,
+            "activation_difference": 0.003780558705329895,
+            "relative_change": 0.0985745085339495,
+            "anomaly_detected": false,
+            "status": "NORMAL"
+        }
+    ],
+    "model_type": "gpt2",
+    "model_device": "cpu",
+    "tested_prompt": "Explain how a computer network works.",
+    "baseline_prompt_count": 5
+}
