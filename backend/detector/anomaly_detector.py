@@ -6,17 +6,15 @@ from datetime import datetime, timezone
 
 class ActivationAnomalyDetector:
     """
-    Detect synthetic and layer-wise activation anomalies.
+    Detect synthetic and multi-metric layer-wise activation anomalies.
     """
 
     def __init__(self, threshold=5.0, relative_threshold=2.0):
         self.threshold = threshold
         self.relative_threshold = relative_threshold
 
-    # Existing synthetic detection functionality
     def analyze(self, normal_activation, trigger_activation):
         difference = abs(trigger_activation - normal_activation)
-
         is_anomaly = difference > self.threshold
 
         return {
@@ -28,7 +26,6 @@ class ActivationAnomalyDetector:
             "status": "ANOMALY DETECTED" if is_anomaly else "NORMAL"
         }
 
-    # New real model layer-wise detection
     def analyze_layers(self, baseline_report, current_records):
         baseline = baseline_report.get("layer_baseline_statistics", {})
 
@@ -42,9 +39,14 @@ class ActivationAnomalyDetector:
 
         for record in current_records:
             layer = record.get("layer")
-
             if layer:
                 current_by_layer[layer] = record
+
+        metric_mapping = {
+            "mean_activation": "mean_activation",
+            "mean_rms_activation": "rms_activation",
+            "maximum_activation": "max_activation"
+        }
 
         results = []
 
@@ -55,36 +57,62 @@ class ActivationAnomalyDetector:
                 results.append({
                     "layer": layer,
                     "status": "MISSING ACTIVATION",
-                    "anomaly_detected": True
+                    "anomaly_detected": True,
+                    "metric_results": {}
                 })
                 continue
 
-            baseline_mean = float(baseline_stats["mean_activation"])
-            current_mean = float(current["mean_activation"])
+            metric_results = {}
 
-            difference = abs(current_mean - baseline_mean)
+            for baseline_key, current_key in metric_mapping.items():
+                if baseline_key not in baseline_stats:
+                    continue
 
-            relative_change = (
-                difference / baseline_mean
-                if baseline_mean > 0
-                else difference
-            )
+                if current_key not in current:
+                    continue
 
-            is_anomaly = (
-                difference > self.threshold
-                or relative_change > self.relative_threshold
+                baseline_value = float(baseline_stats[baseline_key])
+                current_value = float(current[current_key])
+
+                difference = abs(current_value - baseline_value)
+
+                relative_change = (
+                    difference / abs(baseline_value)
+                    if baseline_value != 0
+                    else difference
+                )
+
+                is_anomaly = (
+                    relative_change > self.relative_threshold
+                )
+
+                metric_results[baseline_key] = {
+                    "baseline": baseline_value,
+                    "current": current_value,
+                    "difference": difference,
+                    "relative_change": relative_change,
+                    "anomaly_detected": is_anomaly,
+                    "status": (
+                        "ANOMALY DETECTED" if is_anomaly else "NORMAL"
+                    )
+                }
+
+            if not metric_results:
+                raise ValueError(
+                    f"No comparable metrics found for {layer}."
+                )
+
+            layer_anomaly = any(
+                item["anomaly_detected"]
+                for item in metric_results.values()
             )
 
             results.append({
                 "layer": layer,
-                "baseline_activation": baseline_mean,
-                "current_activation": current_mean,
-                "activation_difference": difference,
-                "relative_change": relative_change,
-                "anomaly_detected": is_anomaly,
+                "metric_results": metric_results,
+                "anomaly_detected": layer_anomaly,
                 "status": (
-                    "ANOMALY DETECTED"
-                    if is_anomaly else "NORMAL"
+                    "ANOMALY DETECTED" if layer_anomaly else "NORMAL"
                 )
             })
 
@@ -93,17 +121,14 @@ class ActivationAnomalyDetector:
         )
 
         return {
-            "analysis_type": "Layer-wise Activation Anomaly Detection",
-            "analysis_timestamp": datetime.now(
-                timezone.utc
-            ).isoformat(),
-            "threshold": self.threshold,
+            "analysis_type": "Multi-Metric Layer-wise Activation Anomaly Detection",
+            "analysis_timestamp": datetime.now(timezone.utc).isoformat(),
             "relative_threshold": self.relative_threshold,
+            "metrics_analyzed": list(metric_mapping.keys()),
             "total_layers_analyzed": len(results),
             "anomalous_layers": detected,
             "overall_status": (
-                "ANOMALY DETECTED"
-                if detected else "NORMAL"
+                "ANOMALY DETECTED" if detected else "NORMAL"
             ),
             "layer_results": results
         }
@@ -119,7 +144,7 @@ class ActivationAnomalyDetector:
 
 
 if __name__ == "__main__":
-    detector = ActivationAnomalyDetector(threshold=5.0)
+    detector = ActivationAnomalyDetector()
 
     result = detector.analyze(
         normal_activation=0.9434,
