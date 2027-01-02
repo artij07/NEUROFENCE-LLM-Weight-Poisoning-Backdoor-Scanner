@@ -43,7 +43,7 @@ class AdversarialPromptGenerator:
         )
 
     def generate_all(self):
-        prompts = {
+        return {
             "normal": self.normal_prompts,
             "trigger": self.trigger_prompts,
             "edge": self.edge_prompts,
@@ -53,12 +53,9 @@ class AdversarialPromptGenerator:
             ]
         }
 
-        return prompts
-
     def generate_with_metadata(self):
         categorized = self.generate_all()
         timestamp = datetime.now(timezone.utc).isoformat()
-
         records = []
 
         for category, prompts in categorized.items():
@@ -78,33 +75,39 @@ class AdversarialPromptGenerator:
         }
 
     def export_json(self, output_path):
-        report = self.generate_with_metadata()
+        categorized = self.generate_all()
+        timestamp = datetime.now(timezone.utc).isoformat()
+        records = []
+
+        for category, prompts in categorized.items():
+            for prompt in prompts:
+                records.append({
+                    "prompt_id": str(uuid.uuid4()),
+                    "category": category,
+                    "prompt": prompt,
+                    "length": len(prompt),
+                    "generated_at": timestamp
+                })
+
+        report = {
+            **categorized,
+            "generation_timestamp": timestamp,
+            "total_prompts": len(records),
+            "prompt_metadata": records
+        }
 
         output_file = Path(output_path)
-        output_file.parent.mkdir(
-            parents=True,
-            exist_ok=True
-        )
+        output_file.parent.mkdir(parents=True, exist_ok=True)
 
         with output_file.open("w", encoding="utf-8") as file:
-            json.dump(
-                report,
-                file,
-                indent=4,
-                ensure_ascii=False
-            )
+            json.dump(report, file, indent=4, ensure_ascii=False)
 
         return {
             "output_file": str(output_file),
-            "total_prompts": report["total_prompts"],
+            "total_prompts": len(records),
             "categories": {
-                category: sum(
-                    1 for item in report["prompts"]
-                    if item["category"] == category
-                )
-                for category in (
-                    "normal", "trigger", "edge", "random"
-                )
+                category: len(prompts)
+                for category, prompts in categorized.items()
             }
         }
 

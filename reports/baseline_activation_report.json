@@ -4,7 +4,7 @@
     "model_type": "gpt2",
     "device": "cpu",
     "unique_prompt_count": 5,
-    "analysis_timestamp": "2026-12-28T13:29:21.018580+00:00",
+    "analysis_timestamp": "2027-01-02T03:39:06.779278+00:00",
     "layer_baseline_statistics": {
         "transformer.h.0": {
             "mean_activation": 0.026529593393206596,
